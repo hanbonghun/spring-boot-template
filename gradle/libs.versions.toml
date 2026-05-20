@@ -48,7 +48,7 @@ springdoc-openapi-webmvc     = { module = "org.springdoc:springdoc-openapi-start
 spring-boot-webmvc-test      = { module = "org.springframework.boot:spring-boot-webmvc-test" }
 
 # OTel optional library instrumentation
-otel-logback-appender        = { module = "io.opentelemetry.instrumentation:opentelemetry-logback-appender-1.0", version = "2.17.0-alpha" }
+otel-logback-appender        = { module = "io.opentelemetry.instrumentation:opentelemetry-logback-appender-1.0", version = "2.28.0-alpha" }
 otel-jdbc                    = { module = "io.opentelemetry.instrumentation:opentelemetry-jdbc",          version.ref = "otelInstrumentation" }
 otel-aws-sdk                 = { module = "io.opentelemetry.instrumentation:opentelemetry-aws-sdk-2.2",   version.ref = "otelInstrumentation" }
 
