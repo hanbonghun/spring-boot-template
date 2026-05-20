@@ -1,0 +1,57 @@
+[versions]
+java                  = "21"
+springBoot            = "4.0.2"
+springDependencyMgmt  = "1.1.6"
+springModulith        = "2.0.6"
+querydsl              = "5.1.0"
+springdoc             = "3.0.0"
+otelInstrumentation   = "2.17.0"
+
+[libraries]
+# Spring BOMs (applied via dependency management)
+spring-boot-bom              = { module = "org.springframework.boot:spring-boot-dependencies", version.ref = "springBoot" }
+spring-modulith-bom          = { module = "org.springframework.modulith:spring-modulith-bom", version.ref = "springModulith" }
+
+# Starters
+starter-web                  = { module = "org.springframework.boot:spring-boot-starter-web" }
+starter-webflux              = { module = "org.springframework.boot:spring-boot-starter-webflux" }
+starter-actuator             = { module = "org.springframework.boot:spring-boot-starter-actuator" }
+starter-data-jpa             = { module = "org.springframework.boot:spring-boot-starter-data-jpa" }
+starter-flyway               = { module = "org.springframework.boot:spring-boot-starter-flyway" }
+flyway-mysql                 = { module = "org.flywaydb:flyway-mysql" }
+starter-data-redis           = { module = "org.springframework.boot:spring-boot-starter-data-redis" }
+starter-validation           = { module = "org.springframework.boot:spring-boot-starter-validation" }
+starter-security             = { module = "org.springframework.boot:spring-boot-starter-security" }
+starter-oauth2-resource      = { module = "org.springframework.boot:spring-boot-starter-oauth2-resource-server" }
+starter-otel                 = { module = "org.springframework.boot:spring-boot-starter-opentelemetry" }
+starter-test                 = { module = "org.springframework.boot:spring-boot-starter-test" }
+
+# Spring Modulith
+modulith-starter-core        = { module = "org.springframework.modulith:spring-modulith-starter-core" }
+modulith-starter-jpa         = { module = "org.springframework.modulith:spring-modulith-starter-jpa" }
+modulith-events-api          = { module = "org.springframework.modulith:spring-modulith-events-api" }
+modulith-actuator            = { module = "org.springframework.modulith:spring-modulith-actuator" }
+modulith-observability       = { module = "org.springframework.modulith:spring-modulith-observability" }
+modulith-docs                = { module = "org.springframework.modulith:spring-modulith-docs" }
+modulith-test                = { module = "org.springframework.modulith:spring-modulith-starter-test" }
+
+# QueryDSL (Jakarta)
+querydsl-jpa                 = { module = "com.querydsl:querydsl-jpa",       version.ref = "querydsl" }
+querydsl-apt                 = { module = "com.querydsl:querydsl-apt",       version.ref = "querydsl" }
+
+# OpenAPI generation — Springdoc (annotation-driven, SB 4.0 compatible).
+# We picked this over restdocs-api-spec because the latter has no SB 4.0-compatible
+# release as of May 2026. See ARCHITECTURE.md for the rationale.
+springdoc-openapi-webmvc     = { module = "org.springdoc:springdoc-openapi-starter-webmvc-ui", version.ref = "springdoc" }
+
+# SB 4.0 split test auto-configuration into per-concern modules; pull what we use.
+spring-boot-webmvc-test      = { module = "org.springframework.boot:spring-boot-webmvc-test" }
+
+# OTel optional library instrumentation
+otel-logback-appender        = { module = "io.opentelemetry.instrumentation:opentelemetry-logback-appender-1.0", version = "2.17.0-alpha" }
+otel-jdbc                    = { module = "io.opentelemetry.instrumentation:opentelemetry-jdbc",          version.ref = "otelInstrumentation" }
+otel-aws-sdk                 = { module = "io.opentelemetry.instrumentation:opentelemetry-aws-sdk-2.2",   version.ref = "otelInstrumentation" }
+
+[plugins]
+spring-boot         = { id = "org.springframework.boot",                version.ref = "springBoot" }
+spring-dep-mgmt     = { id = "io.spring.dependency-management",         version.ref = "springDependencyMgmt" }

@@ -1,0 +1,21 @@
+#!/usr/bin/env bash
+# Pre-commit: fast formatting check only.
+#
+# Enable with:  git config core.hookspath .githooks
+#
+# Philosophy:
+#   - This hook must finish in <3s. Anything slower gets disabled by devs.
+#   - Full test suite + Modulith verification runs in CI, not here.
+#   - `spotlessCheck` is roughly 1s once Gradle's daemon is warm.
+#
+# If you see a format violation: run `./gradlew spotlessApply`, then re-commit.
+
+set -e
+
+./gradlew --quiet spotlessCheck || {
+    echo
+    echo "❌ Formatting violations. Fix with:"
+    echo "     ./gradlew spotlessApply"
+    echo
+    exit 1
+}

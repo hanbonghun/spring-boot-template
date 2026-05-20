@@ -1,0 +1,26 @@
+.gradle/
+build/
+!gradle/wrapper/gradle-wrapper.jar
+!gradle-wrapper.properties
+
+# IDE
+.idea/
+*.iml
+.vscode/
+.fleet/
+
+# OS
+.DS_Store
+
+# Env / secrets
+.env
+.env.*
+!.env.example
+!**/.env.example
+
+# Generated sources
+**/generated/
+
+# Logs
+logs/
+*.log
